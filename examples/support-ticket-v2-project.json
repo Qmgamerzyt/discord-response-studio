@@ -1,0 +1,385 @@
+{
+  "id": "example-support-ticket-v2",
+  "name": "Support Center V2 + Modal Workflow",
+  "description": "Components V2 Container, Section + Thumbnail, String Select, Premium & Link Buttons, Modal V2 (Label, Radio Group, File Upload, Text Input, Checkbox), and Ephemeral Follow-up.",
+  "tags": [
+    "Components V2",
+    "Modal V2",
+    "Ephemeral",
+    "Workflow"
+  ],
+  "targetMode": "interaction_callback",
+  "botProfile": {
+    "username": "Astra Support",
+    "avatarUrl": "",
+    "verified": true,
+    "roleColor": "#5865F2",
+    "channelName": "support-desk"
+  },
+  "activeMessageIndex": 0,
+  "activeModalIndex": 0,
+  "messages": [
+    {
+      "_uid": "msg_support_main",
+      "name": "Support Hub Panel (V2)",
+      "useComponentsV2": true,
+      "content": "",
+      "tts": false,
+      "flags": {
+        "suppressEmbeds": false,
+        "ephemeral": false,
+        "suppressNotifications": false,
+        "isVoiceMessage": false,
+        "isComponentsV2": true
+      },
+      "embeds": [],
+      "components": [
+        {
+          "_uid": "c_main_container",
+          "type": 17,
+          "accent_color": "#5865F2",
+          "spoiler": false,
+          "components": [
+            {
+              "_uid": "c_hero_section",
+              "type": 9,
+              "components": [
+                {
+                  "_uid": "c_hero_t1",
+                  "type": 10,
+                  "content": "## 🎫 Astra Developer Support Hub\nNeed help with API integrations, billing, or bug reports? Select a department or launch the interactive ticket modal below."
+                },
+                {
+                  "_uid": "c_hero_t2",
+                  "type": 10,
+                  "content": "-# Average response time: **< 15 minutes** • Queue updated <t:1764860400:R>"
+                }
+              ],
+              "accessory": {
+                "_uid": "c_hero_btn",
+                "type": 2,
+                "style": 1,
+                "label": "Open Ticket",
+                "emoji": "📝",
+                "custom_id": "open_ticket_modal",
+                "disabled": false
+              }
+            },
+            {
+              "_uid": "c_sep_1",
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "_uid": "c_row_dept",
+              "type": 1,
+              "components": [
+                {
+                  "_uid": "c_dept_select",
+                  "type": 3,
+                  "custom_id": "support_dept_select",
+                  "placeholder": "📂 Quick-route by department...",
+                  "min_values": 1,
+                  "max_values": 1,
+                  "options": [
+                    {
+                      "_uid": "o1",
+                      "label": "Technical & Bug Reports",
+                      "value": "tech",
+                      "description": "SDK issues, gateway disconnects, REST errors",
+                      "emoji": "🐛"
+                    },
+                    {
+                      "_uid": "o2",
+                      "label": "Billing & Subscriptions",
+                      "value": "billing",
+                      "description": "Invoices, seat upgrades, refunds",
+                      "emoji": "💳"
+                    },
+                    {
+                      "_uid": "o3",
+                      "label": "Security & Trust",
+                      "value": "security",
+                      "description": "Report vulnerabilities or token leaks",
+                      "emoji": "🛡️"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_uid": "c_row_actions",
+              "type": 1,
+              "components": [
+                {
+                  "_uid": "c_btn_faq",
+                  "type": 2,
+                  "style": 2,
+                  "label": "Quick FAQ",
+                  "emoji": "📚",
+                  "custom_id": "view_quick_faq"
+                },
+                {
+                  "_uid": "c_btn_status",
+                  "type": 2,
+                  "style": 5,
+                  "label": "Status Page",
+                  "emoji": "🟢",
+                  "url": "https://discordstatus.com"
+                },
+                {
+                  "_uid": "c_btn_sku",
+                  "type": 2,
+                  "style": 6,
+                  "sku_id": "1298765432109876543"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "poll": null,
+      "attachments": [],
+      "sticker_ids": [],
+      "allowed_mentions": {
+        "enabled": true,
+        "parse": [],
+        "users": [],
+        "roles": [],
+        "replied_user": false
+      },
+      "message_reference": {
+        "enabled": false,
+        "type": 0,
+        "message_id": ""
+      },
+      "webhook_options": {
+        "username": "Astra Support",
+        "avatar_url": "",
+        "with_components": true,
+        "wait": true
+      },
+      "interaction_options": {
+        "callback_type": 4,
+        "autocomplete_choices": []
+      }
+    },
+    {
+      "_uid": "msg_ticket_created",
+      "name": "Ephemeral Ticket Confirmation",
+      "useComponentsV2": true,
+      "content": "",
+      "tts": false,
+      "flags": {
+        "suppressEmbeds": false,
+        "ephemeral": true,
+        "suppressNotifications": false,
+        "isVoiceMessage": false,
+        "isComponentsV2": true
+      },
+      "embeds": [],
+      "components": [
+        {
+          "_uid": "c_conf_box",
+          "type": 17,
+          "accent_color": "#23A55A",
+          "spoiler": false,
+          "components": [
+            {
+              "_uid": "c_conf_txt",
+              "type": 10,
+              "content": "### ✅ Ticket #4821 Created!\nOur engineering team has received your submission in <#112233445566778899>."
+            },
+            {
+              "_uid": "c_conf_row",
+              "type": 1,
+              "components": [
+                {
+                  "_uid": "c_btn_resolve",
+                  "type": 2,
+                  "style": 3,
+                  "label": "Mark Resolved",
+                  "emoji": "✔️",
+                  "custom_id": "ticket_mark_resolved"
+                },
+                {
+                  "_uid": "c_btn_close",
+                  "type": 2,
+                  "style": 4,
+                  "label": "Close Ticket",
+                  "emoji": "🗑️",
+                  "custom_id": "ticket_close_confirm"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "poll": null,
+      "attachments": [],
+      "sticker_ids": [],
+      "allowed_mentions": {
+        "enabled": true,
+        "parse": [
+          "users"
+        ],
+        "users": [],
+        "roles": [],
+        "replied_user": false
+      },
+      "message_reference": {
+        "enabled": false,
+        "type": 0,
+        "message_id": ""
+      },
+      "webhook_options": {
+        "with_components": true,
+        "wait": true
+      },
+      "interaction_options": {
+        "callback_type": 4,
+        "autocomplete_choices": []
+      }
+    }
+  ],
+  "modals": [
+    {
+      "_uid": "modal_support_v2",
+      "name": "Support Ticket Modal V2",
+      "custom_id": "support_ticket_modal",
+      "title": "Submit Support Ticket",
+      "components": [
+        {
+          "_uid": "m_intro",
+          "type": 10,
+          "content": "-# All submissions are confidential and routed directly to on-call staff."
+        },
+        {
+          "_uid": "m_lbl_sev",
+          "type": 18,
+          "label": "Severity Level",
+          "description": "Choose how urgently this impacts your production bot.",
+          "component": {
+            "_uid": "m_rad_sev",
+            "type": 21,
+            "custom_id": "ticket_severity",
+            "required": true,
+            "options": [
+              {
+                "_uid": "r1",
+                "label": "Standard",
+                "value": "standard",
+                "description": "General questions or minor glitches",
+                "default": true
+              },
+              {
+                "_uid": "r2",
+                "label": "High Impact",
+                "value": "high",
+                "description": "Degraded performance"
+              },
+              {
+                "_uid": "r3",
+                "label": "Critical Outage",
+                "value": "critical",
+                "description": "Service completely down"
+              }
+            ]
+          }
+        },
+        {
+          "_uid": "m_lbl_desc",
+          "type": 18,
+          "label": "Steps to Reproduce",
+          "description": "Include error codes or request IDs.",
+          "component": {
+            "_uid": "m_inp_desc",
+            "type": 4,
+            "custom_id": "ticket_description",
+            "style": 2,
+            "min_length": 10,
+            "max_length": 2000,
+            "required": true,
+            "placeholder": "Describe the issue..."
+          }
+        },
+        {
+          "_uid": "m_lbl_files",
+          "type": 18,
+          "label": "Diagnostic Logs or Screenshots",
+          "description": "Optional screenshots or JSON logs.",
+          "component": {
+            "_uid": "m_fup",
+            "type": 19,
+            "custom_id": "ticket_attachments",
+            "min_values": 0,
+            "max_values": 3,
+            "file_types": [
+              "image",
+              ".json",
+              ".txt"
+            ],
+            "required": false
+          }
+        },
+        {
+          "_uid": "m_lbl_consent",
+          "type": 18,
+          "label": "Allow Diagnostic Inspection",
+          "description": "Let support inspect recent request metadata.",
+          "component": {
+            "_uid": "m_chk",
+            "type": 23,
+            "custom_id": "allow_diagnostics",
+            "default": true
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "_uid": "wf_cmd_support",
+      "name": "/support Slash Command",
+      "triggerType": "slash_command",
+      "triggerId": "support",
+      "callbackType": 4,
+      "targetMessageUid": "msg_support_main",
+      "targetModalUid": "",
+      "ephemeral": false,
+      "deferDelayMs": 0,
+      "followupMessageUids": [],
+      "autocompleteChoices": [],
+      "notes": ""
+    },
+    {
+      "_uid": "wf_btn_modal",
+      "name": "Open Ticket Button -> Modal V2",
+      "triggerType": "button",
+      "triggerId": "open_ticket_modal",
+      "callbackType": 9,
+      "targetMessageUid": "",
+      "targetModalUid": "modal_support_v2",
+      "ephemeral": false,
+      "deferDelayMs": 0,
+      "followupMessageUids": [],
+      "autocompleteChoices": [],
+      "notes": ""
+    },
+    {
+      "_uid": "wf_modal_submit",
+      "name": "Submit Ticket Modal -> Ephemeral Reply",
+      "triggerType": "modal_submit",
+      "triggerId": "support_ticket_modal",
+      "callbackType": 5,
+      "targetMessageUid": "msg_ticket_created",
+      "targetModalUid": "",
+      "ephemeral": true,
+      "deferDelayMs": 500,
+      "followupMessageUids": [],
+      "autocompleteChoices": [],
+      "notes": ""
+    }
+  ]
+}

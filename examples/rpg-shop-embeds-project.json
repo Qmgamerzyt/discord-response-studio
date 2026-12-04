@@ -1,0 +1,290 @@
+{
+  "id": "example-rpg-shop-embeds",
+  "name": "RPG Armory Multi-Embed & Pagination",
+  "description": "Classic rich embeds with inline fields, User Select gifting, String Select purchasing, and interactive page-flipping buttons.",
+  "tags": [
+    "Rich Embeds",
+    "Pagination",
+    "Select Menus",
+    "Bot Channel"
+  ],
+  "targetMode": "bot_channel",
+  "botProfile": {
+    "username": "ChronoQuest RPG",
+    "avatarUrl": "",
+    "verified": true,
+    "roleColor": "#F0B232",
+    "channelName": "tavern-market"
+  },
+  "activeMessageIndex": 0,
+  "activeModalIndex": 0,
+  "messages": [
+    {
+      "_uid": "msg_shop_p1",
+      "name": "Shop Page 1 — Weapons",
+      "useComponentsV2": false,
+      "content": "⚔️ **Welcome to the Obsidian Forge, Adventurer!** Browse today's stock below:",
+      "tts": false,
+      "flags": {
+        "suppressEmbeds": false,
+        "ephemeral": false,
+        "suppressNotifications": false,
+        "isVoiceMessage": false,
+        "isComponentsV2": false
+      },
+      "embeds": [
+        {
+          "_uid": "emb_wep",
+          "title": "🔥 Legendary Weapons — Page 1/2",
+          "url": "https://discord.com/developers/docs",
+          "description": "All weapons scale with your **Guild Mastery** level.",
+          "color": "#F0B232",
+          "timestamp": "2026-12-04T15:00:00.000Z",
+          "author": {
+            "name": "Blacksmith Ornn • Daily Rotation",
+            "url": "",
+            "icon_url": ""
+          },
+          "thumbnail": {
+            "url": ""
+          },
+          "image": {
+            "url": ""
+          },
+          "footer": {
+            "text": "Wallet Balance: 14,850 Gold",
+            "icon_url": ""
+          },
+          "fields": [
+            {
+              "_uid": "f1",
+              "name": "🗡️ Starfall Blade",
+              "value": "**3,200g** • `+145 ATK`",
+              "inline": true
+            },
+            {
+              "_uid": "f2",
+              "name": "🏹 Whisperwind Bow",
+              "value": "**2,850g** • `+128 ATK`",
+              "inline": true
+            },
+            {
+              "_uid": "f3",
+              "name": "🪄 Voidweaver Staff",
+              "value": "**3,600g** • `+170 MAG`",
+              "inline": true
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "_uid": "row_buy",
+          "type": 1,
+          "components": [
+            {
+              "_uid": "sel_item",
+              "type": 3,
+              "custom_id": "shop_buy_weapon",
+              "placeholder": "🛒 Choose a weapon to purchase...",
+              "min_values": 1,
+              "max_values": 1,
+              "options": [
+                {
+                  "_uid": "so1",
+                  "label": "Starfall Blade (3,200g)",
+                  "value": "starfall_blade",
+                  "description": "+145 ATK",
+                  "emoji": "🗡️"
+                },
+                {
+                  "_uid": "so2",
+                  "label": "Whisperwind Bow (2,850g)",
+                  "value": "whisperwind_bow",
+                  "description": "+128 ATK",
+                  "emoji": "🏹"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_uid": "row_nav",
+          "type": 1,
+          "components": [
+            {
+              "_uid": "b_prev",
+              "type": 2,
+              "style": 2,
+              "label": "Prev",
+              "emoji": "◀️",
+              "custom_id": "shop_prev_1",
+              "disabled": true
+            },
+            {
+              "_uid": "b_next",
+              "type": 2,
+              "style": 1,
+              "label": "Armor (Page 2)",
+              "emoji": "▶️",
+              "custom_id": "shop_goto_p2",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "poll": null,
+      "attachments": [],
+      "sticker_ids": [],
+      "allowed_mentions": {
+        "enabled": true,
+        "parse": [
+          "users"
+        ],
+        "users": [],
+        "roles": [],
+        "replied_user": true
+      },
+      "message_reference": {
+        "enabled": true,
+        "type": 0,
+        "message_id": "1312345678901234567",
+        "preview_author": "DragonSlayer99",
+        "preview_content": "/shop category:weapons"
+      },
+      "webhook_options": {
+        "with_components": true,
+        "wait": true
+      },
+      "interaction_options": {
+        "callback_type": 4,
+        "autocomplete_choices": []
+      }
+    },
+    {
+      "_uid": "msg_shop_p2",
+      "name": "Shop Page 2 — Armor",
+      "useComponentsV2": false,
+      "content": "🛡️ **Obsidian Forge — Defensive Relics:**",
+      "tts": false,
+      "flags": {
+        "suppressEmbeds": false,
+        "ephemeral": false,
+        "suppressNotifications": false,
+        "isVoiceMessage": false,
+        "isComponentsV2": false
+      },
+      "embeds": [
+        {
+          "_uid": "emb_arm",
+          "title": "🛡️ Mythic Armor — Page 2/2",
+          "description": "Equipping 2 pieces grants **Unbreakable Ward**.",
+          "color": "#5865F2",
+          "timestamp": "2026-12-04T15:00:00.000Z",
+          "author": {
+            "name": "Blacksmith Ornn",
+            "url": "",
+            "icon_url": ""
+          },
+          "thumbnail": {
+            "url": ""
+          },
+          "image": {
+            "url": ""
+          },
+          "footer": {
+            "text": "Wallet Balance: 14,850 Gold",
+            "icon_url": ""
+          },
+          "fields": [
+            {
+              "_uid": "fa1",
+              "name": "🛡️ Aegis of Dawn",
+              "value": "**4,100g** • `+220 DEF`",
+              "inline": true
+            },
+            {
+              "_uid": "fa2",
+              "name": "🥾 Hermes Greaves",
+              "value": "**1,950g** • `+85 SPD`",
+              "inline": true
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "_uid": "row_nav2",
+          "type": 1,
+          "components": [
+            {
+              "_uid": "b2_prev",
+              "type": 2,
+              "style": 1,
+              "label": "Weapons (Page 1)",
+              "emoji": "◀️",
+              "custom_id": "shop_goto_p1",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "poll": null,
+      "attachments": [],
+      "sticker_ids": [],
+      "allowed_mentions": {
+        "enabled": true,
+        "parse": [
+          "users"
+        ],
+        "users": [],
+        "roles": [],
+        "replied_user": false
+      },
+      "message_reference": {
+        "enabled": false,
+        "type": 0,
+        "message_id": ""
+      },
+      "webhook_options": {
+        "with_components": true,
+        "wait": true
+      },
+      "interaction_options": {
+        "callback_type": 7,
+        "autocomplete_choices": []
+      }
+    }
+  ],
+  "modals": [],
+  "workflows": [
+    {
+      "_uid": "wf_p2",
+      "name": "Next Page -> Page 2",
+      "triggerType": "button",
+      "triggerId": "shop_goto_p2",
+      "callbackType": 7,
+      "targetMessageUid": "msg_shop_p2",
+      "targetModalUid": "",
+      "ephemeral": false,
+      "deferDelayMs": 0,
+      "followupMessageUids": [],
+      "autocompleteChoices": [],
+      "notes": ""
+    },
+    {
+      "_uid": "wf_p1",
+      "name": "Prev Page -> Page 1",
+      "triggerType": "button",
+      "triggerId": "shop_goto_p1",
+      "callbackType": 7,
+      "targetMessageUid": "msg_shop_p1",
+      "targetModalUid": "",
+      "ephemeral": false,
+      "deferDelayMs": 0,
+      "followupMessageUids": [],
+      "autocompleteChoices": [],
+      "notes": ""
+    }
+  ]
+}

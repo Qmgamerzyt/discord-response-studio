@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.studio_data/
+*.sqlite3*
+.vault_key
+.DS_Store

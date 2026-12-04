@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%235865F2%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>D</text></svg>" />
+  <title>Discord Response Builder Studio — All-in-One Bot Designer</title>
+  <link rel="stylesheet" href="/styles/variables.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/discord-preview.css" />
+</head>
+<body>
+  <div id="studio-app" class="studio-shell" data-mobile-pane="builder">
+    <header class="studio-topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand-badge" title="Ultimate Discord Message & Response Builder Studio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/>
+          </svg>
+          <span class="brand-title">Response Studio</span>
+        </div>
+
+        <div class="project-title-group">
+          <input id="project-name-input" type="text" class="project-name-input" value="Untitled Bot Project" aria-label="Project Name" maxlength="120" />
+          <button id="btn-save-project" class="btn btn-subtle btn-sm" title="Save Project (Ctrl+S)">
+            <span id="save-status-dot" class="status-dot saved"></span>
+            <span id="save-status-text">Save</span>
+          </button>
+        </div>
+
+        <div class="history-controls">
+          <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+          <button id="btn-redo" class="icon-btn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <label class="target-selector-wrap" title="Discord API Endpoint Context">
+          <span class="target-label">Target:</span>
+          <select id="target-mode-select" class="select-compact" aria-label="Target Discord Endpoint">
+            <option value="bot_channel">Bot Channel Message</option>
+            <option value="webhook">Webhook Execute</option>
+            <option value="interaction_callback">Interaction Callback</option>
+            <option value="interaction_followup">Interaction Follow-up</option>
+          </select>
+        </label>
+
+        <div class="segmented-group" role="group" aria-label="Preview Device">
+          <button id="btn-device-pc" class="seg-btn active" data-device="pc" title="Desktop Discord Preview">💻 PC</button>
+          <button id="btn-device-mobile" class="seg-btn" data-device="mobile" title="Mobile Discord Preview">📱 Mobile</button>
+        </div>
+
+        <select id="discord-theme-select" class="select-compact" title="Discord Client Theme" aria-label="Discord Theme">
+          <option value="dark">Theme: Dark (Ash)</option>
+          <option value="slate">Theme: Slate</option>
+          <option value="midnight">Theme: Midnight</option>
+          <option value="light">Theme: Light</option>
+        </select>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-validation-badge" class="validation-pill valid" title="View Discord API Validation Diagnostics">
+          <span id="validation-icon">✓</span>
+          <span id="validation-label">Valid</span>
+        </button>
+        <button id="btn-import-json" class="btn btn-subtle btn-sm" title="Import Raw Discord JSON or Studio Project">Import</button>
+        <button id="btn-open-export" class="btn btn-secondary btn-sm" title="Export JSON, Discord.js Code, Python, cURL">Export / Code</button>
+        <button id="btn-open-send" class="btn btn-primary btn-sm" title="Send via Webhook or Bot Token">🚀 Send</button>
+      </div>
+    </header>
+
+    <main class="studio-body">
+      <aside id="left-drawer" class="studio-drawer left-drawer" aria-label="Library and Projects">
+        <nav class="drawer-tabs" role="tablist">
+          <button class="drawer-tab active" data-left-tab="library" role="tab">Components</button>
+          <button class="drawer-tab" data-left-tab="templates" role="tab">Templates</button>
+          <button class="drawer-tab" data-left-tab="presets" role="tab">Presets</button>
+          <button class="drawer-tab" data-left-tab="projects" role="tab">Projects</button>
+        </nav>
+        <div id="left-drawer-content" class="drawer-scroll"></div>
+      </aside>
+
+      <section class="studio-center" aria-label="Workspace and Live Preview">
+        <div class="workspace-subbar">
+          <div class="entity-mode-tabs" role="tablist">
+            <button class="entity-tab active" data-entity-tab="messages" id="tab-entity-messages">💬 Messages</button>
+            <button class="entity-tab" data-entity-tab="modals" id="tab-entity-modals">🪟 Modals</button>
+            <button class="entity-tab" data-entity-tab="workflows" id="tab-entity-workflows">⚡ Actions & Flows</button>
+          </div>
+
+          <div class="center-layout-controls">
+            <button id="btn-play-mode" class="btn btn-subtle btn-xs" title="Toggle Interactive Simulation Mode in Preview">
+              ▶️ Play Mode: <strong id="play-mode-state">ON</strong>
+            </button>
+            <div class="segmented-group desktop-only" role="group" aria-label="Workspace Layout">
+              <button class="seg-btn active" data-center-view="split">Split</button>
+              <button class="seg-btn" data-center-view="builder">Builder</button>
+              <button class="seg-btn" data-center-view="preview">Preview</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="center-split-container" class="center-split" data-view="split">
+          <div id="builder-pane" class="builder-pane">
+            <div id="entity-strip" class="entity-strip"></div>
+            <div id="builder-canvas" class="builder-canvas"></div>
+          </div>
+          <div id="preview-pane" class="preview-pane">
+            <div id="discord-preview-stage" class="discord-preview-stage" data-device="pc" data-discord-theme="dark"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="right-drawer" class="studio-drawer right-drawer" aria-label="Properties and Diagnostics">
+        <nav class="drawer-tabs" role="tablist">
+          <button class="drawer-tab active" data-right-tab="inspector" role="tab">Inspector</button>
+          <button class="drawer-tab" data-right-tab="json" role="tab">Live JSON</button>
+          <button class="drawer-tab" data-right-tab="issues" role="tab">
+            Issues <span id="issues-tab-count" class="tab-badge hidden">0</span>
+          </button>
+          <button class="drawer-tab" data-right-tab="botprofile" role="tab">Preview Bot</button>
+        </nav>
+        <div id="right-drawer-content" class="drawer-scroll"></div>
+      </aside>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile Studio Navigation">
+      <button class="mob-nav-btn" data-mob-target="library"><span class="mob-nav-icon">🧩</span><span>Library</span></button>
+      <button class="mob-nav-btn active" data-mob-target="builder"><span class="mob-nav-icon">🛠️</span><span>Builder</span></button>
+      <button class="mob-nav-btn" data-mob-target="preview"><span class="mob-nav-icon">👁️</span><span>Preview</span></button>
+      <button class="mob-nav-btn" data-mob-target="inspect"><span class="mob-nav-icon">⚙️</span><span>Inspect</span></button>
+      <button class="mob-nav-btn" data-mob-target="send"><span class="mob-nav-icon">🚀</span><span>Export/Send</span></button>
+    </nav>
+  </div>
+
+  <div id="studio-context-menu" class="context-menu hidden" role="menu"></div>
+  <div id="studio-modal-backdrop" class="studio-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="studio-modal-card" class="studio-modal-card"></div>
+  </div>
+  <div id="studio-toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

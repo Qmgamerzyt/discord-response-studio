@@ -1,0 +1,116 @@
+{
+  "id": "example-release-poll-webhook",
+  "name": "Release Notes + Native Discord Poll",
+  "description": "Webhook announcement with custom username override, release notes embed, and multi-select native Discord Poll.",
+  "tags": [
+    "Webhook",
+    "Poll",
+    "Embed",
+    "Announcement"
+  ],
+  "targetMode": "webhook",
+  "botProfile": {
+    "username": "Release Bot",
+    "avatarUrl": "",
+    "verified": true,
+    "roleColor": "#23A55A",
+    "channelName": "announcements"
+  },
+  "activeMessageIndex": 0,
+  "activeModalIndex": 0,
+  "messages": [
+    {
+      "_uid": "msg_release_poll",
+      "name": "v3.4 Release + Community Poll",
+      "useComponentsV2": false,
+      "content": "🚀 **v3.4 Winter Update is LIVE!** Vote on what we should prioritize next:",
+      "tts": false,
+      "flags": {
+        "suppressEmbeds": false,
+        "ephemeral": false,
+        "suppressNotifications": true,
+        "isVoiceMessage": false,
+        "isComponentsV2": false
+      },
+      "embeds": [
+        {
+          "_uid": "emb_rel",
+          "title": "✨ What's New in v3.4.0",
+          "description": "- **Components V2 Engine**: Containers, Sections, Galleries & Separators\n- **Modal V2 Controls**: Labels, Radio Groups, Checkbox Groups & File Uploads",
+          "color": "#23A55A",
+          "timestamp": "2026-12-04T15:00:00.000Z",
+          "author": {
+            "name": "Engineering Changelog",
+            "url": "",
+            "icon_url": ""
+          },
+          "thumbnail": {
+            "url": ""
+          },
+          "image": {
+            "url": ""
+          },
+          "footer": {
+            "text": "Sent silently (@silent) via SUPPRESS_NOTIFICATIONS",
+            "icon_url": ""
+          },
+          "fields": []
+        }
+      ],
+      "components": [],
+      "poll": {
+        "enabled": true,
+        "question": "Which feature should our team prioritize for v3.5?",
+        "duration": 72,
+        "allow_multiselect": true,
+        "layout_type": 1,
+        "answers": [
+          {
+            "_uid": "pa1",
+            "text": "Visual Slash Command Builder",
+            "emoji": "⚡"
+          },
+          {
+            "_uid": "pa2",
+            "text": "Localization (i18n) Matrix",
+            "emoji": "🌍"
+          },
+          {
+            "_uid": "pa3",
+            "text": "Live Gateway Recorder",
+            "emoji": "📡"
+          }
+        ]
+      },
+      "attachments": [],
+      "sticker_ids": [],
+      "allowed_mentions": {
+        "enabled": true,
+        "parse": [],
+        "users": [],
+        "roles": [],
+        "replied_user": false
+      },
+      "message_reference": {
+        "enabled": false,
+        "type": 0,
+        "message_id": ""
+      },
+      "webhook_options": {
+        "username": "Studio Releases",
+        "avatar_url": "",
+        "thread_id": "",
+        "thread_name": "",
+        "applied_tags": [],
+        "with_components": true,
+        "wait": true
+      },
+      "interaction_options": {
+        "callback_type": 4,
+        "autocomplete_choices": []
+      }
+    }
+  ],
+  "modals": [],
+  "workflows": []
+}

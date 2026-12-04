@@ -1,0 +1,120 @@
+/* Studio & Discord Design System Tokens */
+:root {
+  --studio-bg-0: #0b0d12;
+  --studio-bg-1: #11141d;
+  --studio-bg-2: #171b26;
+  --studio-bg-3: #1f2433;
+  --studio-bg-hover: #262c3f;
+  --studio-border: rgba(255, 255, 255, 0.08);
+  --studio-border-strong: rgba(255, 255, 255, 0.15);
+
+  --studio-text-1: #f3f5f9;
+  --studio-text-2: #b4bccd;
+  --studio-text-3: #7d879c;
+
+  --blurple: #5865f2;
+  --blurple-hover: #4752c4;
+  --blurple-soft: rgba(88, 101, 242, 0.16);
+
+  --success: #23a55a;
+  --success-soft: rgba(35, 165, 90, 0.16);
+  --warning: #f0b232;
+  --warning-soft: rgba(240, 178, 50, 0.16);
+  --danger: #da373c;
+  --danger-soft: rgba(218, 55, 60, 0.16);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --topbar-h: 54px;
+  --mob-nav-h: 60px;
+
+  --font-sans: "gg sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+[data-discord-theme="dark"] {
+  --dc-bg-chat: #313338;
+  --dc-bg-header: #313338;
+  --dc-bg-sidebar: #2b2d31;
+  --dc-bg-card: #2b2d31;
+  --dc-bg-card-alt: #232428;
+  --dc-bg-input: #383a40;
+  --dc-bg-hover: rgba(4, 4, 5, 0.07);
+  --dc-border: rgba(255, 255, 255, 0.08);
+  --dc-divider: #3f4147;
+  --dc-text-normal: #dbdee1;
+  --dc-text-heading: #f2f3f5;
+  --dc-text-muted: #949ba4;
+  --dc-link: #00a8fc;
+  --dc-mention-bg: rgba(88, 101, 242, 0.3);
+  --dc-mention-fg: #c9cdfb;
+  --dc-btn-secondary: #4e5058;
+  --dc-btn-secondary-hover: #6d6f78;
+  --dc-spoiler-bg: #1e1f22;
+}
+
+[data-discord-theme="slate"] {
+  --dc-bg-chat: #1a1a1e;
+  --dc-bg-header: #1a1a1e;
+  --dc-bg-sidebar: #121214;
+  --dc-bg-card: #242429;
+  --dc-bg-card-alt: #18181c;
+  --dc-bg-input: #222227;
+  --dc-bg-hover: rgba(255, 255, 255, 0.03);
+  --dc-border: rgba(255, 255, 255, 0.09);
+  --dc-divider: #2e2e34;
+  --dc-text-normal: #e3e5e8;
+  --dc-text-heading: #ffffff;
+  --dc-text-muted: #8e9297;
+  --dc-link: #38b6ff;
+  --dc-mention-bg: rgba(88, 101, 242, 0.32);
+  --dc-mention-fg: #dee0fc;
+  --dc-btn-secondary: #393a41;
+  --dc-btn-secondary-hover: #4c4d56;
+  --dc-spoiler-bg: #111114;
+}
+
+[data-discord-theme="midnight"] {
+  --dc-bg-chat: #000000;
+  --dc-bg-header: #070709;
+  --dc-bg-sidebar: #09090c;
+  --dc-bg-card: #111214;
+  --dc-bg-card-alt: #18191c;
+  --dc-bg-input: #141518;
+  --dc-bg-hover: rgba(255, 255, 255, 0.04);
+  --dc-border: rgba(255, 255, 255, 0.12);
+  --dc-divider: #222428;
+  --dc-text-normal: #e4e6ea;
+  --dc-text-heading: #ffffff;
+  --dc-text-muted: #8b919a;
+  --dc-link: #47b8ff;
+  --dc-mention-bg: rgba(88, 101, 242, 0.35);
+  --dc-mention-fg: #e0e3ff;
+  --dc-btn-secondary: #26272d;
+  --dc-btn-secondary-hover: #363840;
+  --dc-spoiler-bg: #1b1c20;
+}
+
+[data-discord-theme="light"] {
+  --dc-bg-chat: #ffffff;
+  --dc-bg-header: #ffffff;
+  --dc-bg-sidebar: #f2f3f5;
+  --dc-bg-card: #f2f3f5;
+  --dc-bg-card-alt: #e3e5e8;
+  --dc-bg-input: #ebedef;
+  --dc-bg-hover: rgba(6, 6, 7, 0.03);
+  --dc-border: rgba(6, 6, 7, 0.12);
+  --dc-divider: #e3e5e8;
+  --dc-text-normal: #313338;
+  --dc-text-heading: #060607;
+  --dc-text-muted: #5c5e66;
+  --dc-link: #006ce7;
+  --dc-mention-bg: rgba(88, 101, 242, 0.15);
+  --dc-mention-fg: #4752c4;
+  --dc-btn-secondary: #747f8d;
+  --dc-btn-secondary-hover: #5f6772;
+  --dc-spoiler-bg: #c4c9ce;
+}
