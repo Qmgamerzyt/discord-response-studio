@@ -4,6 +4,8 @@ A complete, production-quality, localhost **Discord Bot Response & Interaction D
 
 Design, preview, validate, simulate, export, and send virtually every Discord API v10 message, **Components V2** layout, **Modal V2** form, **Rich Embed**, **Native Poll**, **Webhook**, and **Interaction Callback** workflow on both **Desktop (PC)** and **Mobile (Android/iOS)** browsers.
 
+**Discord server:** [discord.gg/RJX8XNt53h](https://discord.gg/RJX8XNt53h)
+
 ---
 
 ## Quick Start (Localhost & Mobile LAN)
